@@ -213,14 +213,18 @@ function renderGroup(label, students, amountPerStudent) {
   }
   return `
     <div class="student-group-label">${label} <span class="count">${students.length}</span></div>
-    ${students.map((s) => `
+    ${students.map((s) => {
+      const isPaid = s.amountPaid >= amountPerStudent && amountPerStudent > 0;
+      return `
       <div class="student-row" data-student-id="${s.id}" data-student-name="${escapeHtml(s.name)}">
         <span class="name">${escapeHtml(s.name)}</span>
-        <span class="amount-paid">${s.amountPaid > 0 ? formatPesoShort(s.amountPaid) : ""}</span>
-        <input class="partial-input" type="number" min="0" step="1" placeholder="₱ amount" value="${s.amountPaid > 0 && s.amountPaid < amountPerStudent ? s.amountPaid : ""}">
-        <button class="check-btn ${s.amountPaid >= amountPerStudent && amountPerStudent > 0 ? "checked" : ""}" title="Mark fully paid">✓</button>
-      </div>
-    `).join("")}
+        ${isPaid
+          ? `<span class="amount-paid">${formatPesoShort(s.amountPaid)}</span>`
+          : `<input class="partial-input" type="number" min="0" step="1" placeholder="₱ amount" value="${s.amountPaid > 0 ? s.amountPaid : ""}">`
+        }
+        <button class="check-btn ${isPaid ? "checked" : ""}" title="Mark fully paid">✓</button>
+      </div>`;
+    }).join("")}
   `;
 }
 
