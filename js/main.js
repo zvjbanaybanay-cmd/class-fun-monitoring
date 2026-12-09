@@ -1,7 +1,8 @@
 // =========================================================
 // Logic for main.html (the dashboard / "Main" tab).
 // Reads contribution events + expense events and shows
-// combined totals plus a list of everything active.
+// them as two SEPARATE totals — contributions and expenses
+// are never combined into one balance.
 // =========================================================
 
 import { requireLogin, wireLogoutButton } from "./page-guard.js";
@@ -11,7 +12,6 @@ import { formatPesoShort, percentOf, progressFillClass } from "./utils.js";
 const collectedEl = document.getElementById("stat-collected");
 const expectedEl = document.getElementById("stat-expected");
 const spentEl = document.getElementById("stat-spent");
-const balanceEl = document.getElementById("stat-balance");
 const eventsListEl = document.getElementById("active-events-list");
 
 async function loadDashboard() {
@@ -48,7 +48,6 @@ async function loadDashboard() {
     });
   }
 
-  let totalBudget = 0;
   let totalSpent = 0;
   const expenseRows = [];
 
@@ -60,7 +59,6 @@ async function loadDashboard() {
     let spent = 0;
     itemsSnap.forEach((i) => { spent += Number(i.data().amount) || 0; });
 
-    totalBudget += Number(event.budget) || 0;
     totalSpent += spent;
 
     expenseRows.push({
@@ -72,14 +70,10 @@ async function loadDashboard() {
     });
   }
 
+  // Each stat shown on its own — contributions and expenses never combined.
   collectedEl.textContent = formatPesoShort(totalCollected);
   expectedEl.textContent = formatPesoShort(totalExpected);
   spentEl.textContent = formatPesoShort(totalSpent);
-
-  const balance = totalCollected - totalSpent;
-  balanceEl.textContent = formatPesoShort(balance);
-  balanceEl.parentElement.classList.toggle("negative", balance < 0);
-  balanceEl.parentElement.classList.toggle("positive", balance >= 0);
 
   renderEventsList([...contribRows, ...expenseRows]);
 }
