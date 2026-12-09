@@ -242,14 +242,15 @@ function wireStudentRowEvents(eventId, amountPerStudent) {
       loadEventDetail(eventId);
     });
 
-    partialInput.addEventListener("change", async () => {
-      const value = Number(partialInput.value) || 0;
-      await savePayment(eventId, studentId, studentName, value);
-      loadEventDetail(eventId);
-    });
+    if (partialInput) {
+      partialInput.addEventListener("change", async () => {
+        const value = Number(partialInput.value) || 0;
+        await savePayment(eventId, studentId, studentName, value);
+        loadEventDetail(eventId);
+      });
+    }
   });
 }
-
 async function savePayment(eventId, studentId, studentName, amountPaid) {
   await setDoc(doc(db, "contributionEvents", eventId, "payments", studentId), {
     studentName,
