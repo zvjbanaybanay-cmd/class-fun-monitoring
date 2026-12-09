@@ -8,7 +8,7 @@
 // the site to your own Firebase project.
 // =========================================================
 
-const firebaseConfig = {
+export const firebaseConfig = {
   apiKey: "AIzaSyDmlWRxbcYodSLujUYWR1O-7zhy1XugHHU",
   authDomain: "classfundsmonitoring.firebaseapp.com",
   projectId: "classfundsmonitoring",
