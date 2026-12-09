@@ -8,11 +8,11 @@
 // the site to your own Firebase project.
 // =========================================================
 
-export const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.appspot.com",
-  messagingSenderId: "YOUR_SENDER_ID",
-  appId: "YOUR_APP_ID"
+const firebaseConfig = {
+  apiKey: "AIzaSyDmlWRxbcYodSLujUYWR1O-7zhy1XugHHU",
+  authDomain: "classfundsmonitoring.firebaseapp.com",
+  projectId: "classfundsmonitoring",
+  storageBucket: "classfundsmonitoring.firebasestorage.app",
+  messagingSenderId: "994227540120",
+  appId: "1:994227540120:web:b482d6e677dfebdefb00ed"
 };
