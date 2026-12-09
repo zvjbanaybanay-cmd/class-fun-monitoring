@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Class Funds — Expenses</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- ===== LIST VIEW ===== -->
+    <div id="event-list-view">
+      <header class="app-header">
+        <div class="brand">
+          <div>
+            <div class="eyebrow">Class Funds</div>
+            <h1>Expenses</h1>
+          </div>
+        </div>
+      </header>
+
+      <main class="app-main">
+        <div id="event-list">
+          <div class="empty-state"><span class="loading-dot"></span> Loading…</div>
+        </div>
+      </main>
+
+      <button class="fab" id="open-new-event" title="New expense event">+</button>
+    </div>
+
+    <!-- ===== DETAIL VIEW ===== -->
+    <div id="event-detail-view" class="hidden">
+      <header class="app-header">
+        <div class="brand">
+          <button class="icon-btn" id="back-to-list" title="Back">←</button>
+          <div>
+            <div class="eyebrow">Expense event</div>
+            <h1 id="detail-title">—</h1>
+          </div>
+        </div>
+      </header>
+
+      <main class="app-main">
+        <div class="card" style="margin-bottom:14px;">
+          <div class="progress-row" id="detail-progress-row">
+            <span class="label">Spent</span>
+            <span class="value">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="detail-progress-fill" style="width:0%"></div>
+          </div>
+          <div class="meta" id="detail-sub" style="margin-top:8px; color:var(--sage); font-size:0.82rem;"></div>
+        </div>
+
+        <div class="alert-banner hidden" id="alert-banner"></div>
+
+        <button class="btn btn-secondary btn-block" id="open-new-item" style="margin-bottom:18px;">+ Log an expense</button>
+
+        <div class="section-title">Itemized expenses</div>
+        <div id="items-list"></div>
+      </main>
+    </div>
+
+    <nav class="tab-bar">
+      <div class="tab-bar-inner">
+        <a class="tab-link" href="main.html"><span class="tab-icon">🏠</span>Main</a>
+        <a class="tab-link" href="student.html"><span class="tab-icon">🎓</span>Student</a>
+        <a class="tab-link active" href="expenses.html"><span class="tab-icon">💸</span>Expenses</a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ===== New expense event sheet ===== -->
+  <div class="sheet-backdrop hidden" id="new-event-sheet">
+    <div class="sheet">
+      <h2>New expense event</h2>
+      <form id="new-event-form">
+        <div class="field">
+          <label for="new-event-title">Event name</label>
+          <input type="text" id="new-event-title" placeholder="e.g. Intrams Snacks" required>
+        </div>
+        <div class="field">
+          <label for="new-event-budget">Budget (₱)</label>
+          <input type="number" id="new-event-budget" min="1" step="1" placeholder="3000" required>
+        </div>
+        <div class="field">
+          <label for="new-event-alert">Alert me when spending reaches (%)</label>
+          <input type="number" id="new-event-alert" min="1" max="100" step="1" placeholder="80" value="80">
+        </div>
+        <div class="sheet-actions">
+          <button type="button" class="btn btn-secondary" id="cancel-new-event" style="flex:1;">Cancel</button>
+          <button type="submit" class="btn btn-primary" style="flex:1;">Create</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== Log expense item sheet ===== -->
+  <div class="sheet-backdrop hidden" id="new-item-sheet">
+    <div class="sheet">
+      <h2>Log an expense</h2>
+      <form id="new-item-form">
+        <div class="field">
+          <label for="new-item-desc">What was it for?</label>
+          <input type="text" id="new-item-desc" placeholder="e.g. Bottled water" required>
+        </div>
+        <div class="field">
+          <label for="new-item-amount">Amount (₱)</label>
+          <input type="number" id="new-item-amount" min="1" step="1" placeholder="250" required>
+        </div>
+        <div class="field">
+          <label for="new-item-date">Date</label>
+          <input type="date" id="new-item-date" required>
+        </div>
+        <div class="sheet-actions">
+          <button type="button" class="btn btn-secondary" id="cancel-new-item" style="flex:1;">Cancel</button>
+          <button type="submit" class="btn btn-primary" style="flex:1;">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="js/expenses.js"></script>
+</body>
+</html>

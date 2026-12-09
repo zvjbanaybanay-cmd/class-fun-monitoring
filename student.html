@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Class Funds — Student</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- ===== LIST VIEW ===== -->
+    <div id="event-list-view">
+      <header class="app-header">
+        <div class="brand">
+          <div>
+            <div class="eyebrow">Class Funds</div>
+            <h1>Student contributions</h1>
+          </div>
+        </div>
+        <button class="icon-btn" id="open-manage-roster" title="Manage class list">👥</button>
+      </header>
+
+      <main class="app-main">
+        <div id="event-list">
+          <div class="empty-state"><span class="loading-dot"></span> Loading…</div>
+        </div>
+      </main>
+
+      <button class="fab" id="open-new-event" title="New contribution event">+</button>
+    </div>
+
+    <!-- ===== DETAIL VIEW ===== -->
+    <div id="event-detail-view" class="hidden">
+      <header class="app-header">
+        <div class="brand">
+          <button class="icon-btn" id="back-to-list" title="Back">←</button>
+          <div>
+            <div class="eyebrow">Contribution event</div>
+            <h1 id="detail-title">—</h1>
+          </div>
+        </div>
+      </header>
+
+      <main class="app-main">
+        <div class="card" style="margin-bottom:18px;">
+          <div class="progress-row" id="detail-progress-row">
+            <span class="label">Collected</span>
+            <span class="value">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="detail-progress-fill" style="width:0%"></div>
+          </div>
+          <div class="meta" id="detail-sub" style="margin-top:8px; color:var(--sage); font-size:0.82rem;"></div>
+        </div>
+
+        <button class="btn btn-secondary btn-block" id="open-add-name" style="margin-bottom:18px;">+ Add a name not on the list</button>
+
+        <div id="student-groups"></div>
+      </main>
+    </div>
+
+    <nav class="tab-bar">
+      <div class="tab-bar-inner">
+        <a class="tab-link" href="main.html"><span class="tab-icon">🏠</span>Main</a>
+        <a class="tab-link active" href="student.html"><span class="tab-icon">🎓</span>Student</a>
+        <a class="tab-link" href="expenses.html"><span class="tab-icon">💸</span>Expenses</a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ===== New contribution event sheet ===== -->
+  <div class="sheet-backdrop hidden" id="new-event-sheet">
+    <div class="sheet">
+      <h2>New contribution event</h2>
+      <form id="new-event-form">
+        <div class="field">
+          <label for="new-event-title">Event name</label>
+          <input type="text" id="new-event-title" placeholder="e.g. Field Trip Fund" required>
+        </div>
+        <div class="field">
+          <label for="new-event-amount">Amount per student (₱)</label>
+          <input type="number" id="new-event-amount" min="1" step="1" placeholder="500" required>
+        </div>
+        <div class="sheet-actions">
+          <button type="button" class="btn btn-secondary" id="cancel-new-event" style="flex:1;">Cancel</button>
+          <button type="submit" class="btn btn-primary" style="flex:1;">Create</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== Add extra name sheet ===== -->
+  <div class="sheet-backdrop hidden" id="add-name-sheet">
+    <div class="sheet">
+      <h2>Add a name</h2>
+      <form id="add-name-form">
+        <div class="field">
+          <label for="add-name-input">Full name</label>
+          <input type="text" id="add-name-input" placeholder="e.g. Maria Santos" required>
+        </div>
+        <div class="sheet-actions">
+          <button type="button" class="btn btn-secondary" id="cancel-add-name" style="flex:1;">Cancel</button>
+          <button type="submit" class="btn btn-primary" style="flex:1;">Add</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== Manage class roster sheet ===== -->
+  <div class="sheet-backdrop hidden" id="manage-roster-sheet">
+    <div class="sheet">
+      <h2>Class list</h2>
+      <p style="color:var(--sage); font-size:0.82rem; margin-bottom:14px;">This list is shared across every contribution event.</p>
+      <div id="roster-list" style="margin-bottom:16px;"></div>
+      <form id="add-roster-form" style="display:flex; gap:8px;">
+        <input type="text" id="add-roster-input" placeholder="Student name" style="flex:1; border:1px solid var(--sage-faint); border-radius:6px; padding:11px 12px;" required>
+        <button type="submit" class="btn btn-primary">Add</button>
+      </form>
+      <button type="button" class="btn btn-ghost btn-block" id="close-manage-roster" style="margin-top:14px;">Done</button>
+    </div>
+  </div>
+
+  <script type="module" src="js/student.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Class Funds — Log in</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="login-screen">
+    <img class="login-logo" src="assets/logo.png" alt="" onerror="this.style.display='none'">
+    <h1>Class Funds</h1>
+    <p class="sub">Log in to manage contributions and expenses.</p>
+
+    <form class="login-form" id="login-form">
+      <div class="login-error" id="login-error"></div>
+
+      <div class="field">
+        <label for="login-email">Email</label>
+        <input type="email" id="login-email" autocomplete="username" required>
+      </div>
+
+      <div class="field">
+        <label for="login-password">Password</label>
+        <input type="password" id="login-password" autocomplete="current-password" required>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block" id="login-submit">Log in</button>
+
+      <div class="utility-link">
+        <button type="button" id="forgot-password">Forgot password?</button>
+      </div>
+    </form>
+  </div>
+
+  <script type="module" src="js/auth.js"></script>
+</body>
+</html>

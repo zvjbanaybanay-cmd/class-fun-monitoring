@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Class Funds — Main</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="app">
+    <header class="app-header">
+      <div class="brand">
+        <img src="assets/logo.png" alt="" onerror="this.style.display='none'">
+        <div>
+          <div class="eyebrow">Class Funds</div>
+          <h1>Overview</h1>
+        </div>
+      </div>
+      <button class="icon-btn" id="logout-btn" title="Log out">⎋</button>
+    </header>
+
+    <main class="app-main">
+      <div class="summary-grid">
+        <div class="summary-card positive">
+          <div class="label">Collected</div>
+          <div class="display-number" id="stat-collected">₱0</div>
+        </div>
+        <div class="summary-card">
+          <div class="label">Expected</div>
+          <div class="display-number" id="stat-expected">₱0</div>
+        </div>
+        <div class="summary-card">
+          <div class="label">Spent</div>
+          <div class="display-number" id="stat-spent">₱0</div>
+        </div>
+        <div class="summary-card positive">
+          <div class="label">Net balance</div>
+          <div class="display-number" id="stat-balance">₱0</div>
+        </div>
+      </div>
+
+      <div class="section-title">Active events</div>
+      <div id="active-events-list">
+        <div class="empty-state">
+          <span class="loading-dot"></span> Loading…
+        </div>
+      </div>
+    </main>
+
+    <nav class="tab-bar">
+      <div class="tab-bar-inner">
+        <a class="tab-link active" href="main.html"><span class="tab-icon">🏠</span>Main</a>
+        <a class="tab-link" href="student.html"><span class="tab-icon">🎓</span>Student</a>
+        <a class="tab-link" href="expenses.html"><span class="tab-icon">💸</span>Expenses</a>
+      </div>
+    </nav>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
