@@ -162,7 +162,9 @@ async function loadEventDetail(eventId) {
     const amountPaid = payment ? Number(payment.amountPaid) || 0 : 0;
     return { ...s, amountPaid };
   });
-
+  
+  allStudents.sort((a, b) => a.name.localeCompare(b.name));
+  
   const amountPerStudent = Number(currentEvent.amountPerStudent) || 0;
   const paid = allStudents.filter((s) => s.amountPaid >= amountPerStudent && amountPerStudent > 0);
   const partial = allStudents.filter((s) => s.amountPaid > 0 && s.amountPaid < amountPerStudent);
