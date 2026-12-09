@@ -583,3 +583,22 @@ input, select {
 @media (prefers-reduced-motion: reduce) {
   .progress-fill { transition: none; }
 }
+
+/* ---------- Event row with delete button ---------- */
+
+.event-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.event-row-body {
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.delete-event-btn {
+  flex-shrink: 0;
+  font-size: 1rem;
+}
