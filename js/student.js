@@ -91,21 +91,41 @@ async function loadEventList() {
   }
 
   eventListEl.innerHTML = rows.map((row) => `
-    <button class="event-row" data-id="${row.id}" style="cursor:pointer;">
-      <div class="event-row-top">
-        <h3>${escapeHtml(row.title)}</h3>
-        <span class="meta">${row.percent}%</span>
+    <div class="event-row" data-id="${row.id}">
+      <div class="event-row-body">
+        <div class="event-row-top">
+          <h3>${escapeHtml(row.title)}</h3>
+          <span class="meta">${row.percent}%</span>
+        </div>
+        <div class="progress-track">
+          <div class="${progressFillClass(row.percent, false)}" style="width:${row.percent}%"></div>
+        </div>
+        <div class="meta" style="margin-top:6px;">${formatPesoShort(row.collected)} of ${formatPesoShort(row.expected)} · ₱${row.amount}/student</div>
       </div>
-      <div class="progress-track">
-        <div class="${progressFillClass(row.percent, false)}" style="width:${row.percent}%"></div>
-      </div>
-      <div class="meta" style="margin-top:6px;">${formatPesoShort(row.collected)} of ${formatPesoShort(row.expected)} · ₱${row.amount}/student</div>
-    </button>
+      <button class="icon-btn delete-event-btn" title="Delete event">🗑️</button>
+    </div>
   `).join("");
 
-  eventListEl.querySelectorAll(".event-row").forEach((btn) => {
-    btn.addEventListener("click", () => showDetail(btn.dataset.id));
+  eventListEl.querySelectorAll(".event-row-body").forEach((el) => {
+    el.addEventListener("click", () => showDetail(el.closest(".event-row").dataset.id));
   });
+
+  eventListEl.querySelectorAll(".delete-event-btn").forEach((btn) => {
+    btn.addEventListener("click", async (e) => {
+      e.stopPropagation();
+      const row = btn.closest(".event-row");
+      const title = row.querySelector("h3").textContent;
+      if (!confirm(`Delete "${title}"? This also deletes all payment records for this event. This cannot be undone.`)) return;
+      await deleteContributionEvent(row.dataset.id);
+      loadEventList();
+    });
+  });
+}
+
+async function deleteContributionEvent(eventId) {
+  const paymentsSnap = await getDocs(collection(db, "contributionEvents", eventId, "payments"));
+  await Promise.all(paymentsSnap.docs.map((p) => deleteDoc(p.ref)));
+  await deleteDoc(doc(db, "contributionEvents", eventId));
 }
 
 // ---------- Create event ----------
@@ -162,9 +182,9 @@ async function loadEventDetail(eventId) {
     const amountPaid = payment ? Number(payment.amountPaid) || 0 : 0;
     return { ...s, amountPaid };
   });
-  
+
   allStudents.sort((a, b) => a.name.localeCompare(b.name));
-  
+
   const amountPerStudent = Number(currentEvent.amountPerStudent) || 0;
   const paid = allStudents.filter((s) => s.amountPaid >= amountPerStudent && amountPerStudent > 0);
   const partial = allStudents.filter((s) => s.amountPaid > 0 && s.amountPaid < amountPerStudent);
