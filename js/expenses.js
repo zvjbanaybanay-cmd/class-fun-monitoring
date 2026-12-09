@@ -81,21 +81,41 @@ async function loadEventList() {
   }
 
   eventListEl.innerHTML = rows.map((row) => `
-    <button class="event-row" data-id="${row.id}" style="cursor:pointer;">
-      <div class="event-row-top">
-        <h3>${escapeHtml(row.title)}</h3>
-        <span class="meta">${row.percent}%</span>
+    <div class="event-row" data-id="${row.id}">
+      <div class="event-row-body">
+        <div class="event-row-top">
+          <h3>${escapeHtml(row.title)}</h3>
+          <span class="meta">${row.percent}%</span>
+        </div>
+        <div class="progress-track">
+          <div class="${progressFillClass(row.percent, true)}" style="width:${row.percent}%"></div>
+        </div>
+        <div class="meta" style="margin-top:6px;">${formatPesoShort(row.spent)} of ${formatPesoShort(row.budget)} spent</div>
       </div>
-      <div class="progress-track">
-        <div class="${progressFillClass(row.percent, true)}" style="width:${row.percent}%"></div>
-      </div>
-      <div class="meta" style="margin-top:6px;">${formatPesoShort(row.spent)} of ${formatPesoShort(row.budget)} spent</div>
-    </button>
+      <button class="icon-btn delete-event-btn" title="Delete event">🗑️</button>
+    </div>
   `).join("");
 
-  eventListEl.querySelectorAll(".event-row").forEach((btn) => {
-    btn.addEventListener("click", () => showDetail(btn.dataset.id));
+  eventListEl.querySelectorAll(".event-row-body").forEach((el) => {
+    el.addEventListener("click", () => showDetail(el.closest(".event-row").dataset.id));
   });
+
+  eventListEl.querySelectorAll(".delete-event-btn").forEach((btn) => {
+    btn.addEventListener("click", async (e) => {
+      e.stopPropagation();
+      const row = btn.closest(".event-row");
+      const title = row.querySelector("h3").textContent;
+      if (!confirm(`Delete "${title}"? This also deletes all logged expenses under it. This cannot be undone.`)) return;
+      await deleteExpenseEvent(row.dataset.id);
+      loadEventList();
+    });
+  });
+}
+
+async function deleteExpenseEvent(eventId) {
+  const itemsSnap = await getDocs(collection(db, "expenseEvents", eventId, "items"));
+  await Promise.all(itemsSnap.docs.map((i) => deleteDoc(i.ref)));
+  await deleteDoc(doc(db, "expenseEvents", eventId));
 }
 
 // ---------- Create expense event ----------
